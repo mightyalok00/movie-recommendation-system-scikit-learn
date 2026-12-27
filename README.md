@@ -116,6 +116,8 @@ The table above documents the project's **full-scale MovieLens 32M offline evalu
 - **CI benchmark smoke test:** downloads `ml-latest-small` and evaluates at most 5,000 ratings. Its purpose is regression detection and execution validation—not reproduction of the 32M numbers above.
 - **Reproduce locally:** point `MOVIELENS_DATA_DIR` at the full dataset and run `python main.py benchmark` (optionally using `--max-ratings` for a bounded experiment).
 
+**Archived benchmark snapshots (October 3, 2026):** the [original CSV at `b60d7fa`](https://github.com/mightyalok00/movie-recommendation-system-scikit-learn/blob/b60d7faa9eba0f318f6c18c2128bec48988c0f54/reports/benchmark_results.csv) matches the rounded table above (SVD/hybrid Precision@10: 0.0800/0.0765; intra-list diversity@10: 0.6777/0.7266). The [subsequent commit `27911bf`](https://github.com/mightyalok00/movie-recommendation-system-scikit-learn/commit/27911bf94ea79517c6175ed46b0376745c5ab46d) replaced the CSV with a different snapshot (SVD/hybrid Precision@10: 0.0600/0.0580) that does not include intra-list diversity. The later CSV does not record the actual dataset size, command, or run configuration; it cannot be identified as a full-scale or CI run from the file alone. Do not combine these snapshots or treat either as a newly reproduced result. Preserve both and rerun with recorded dataset version, row count, configuration, commit SHA, and metrics before making new benchmark claims.
+
 ### Why this architecture
 
 - **TruncatedSVD collaborative filtering** captures latent user-item preference structure while remaining practical on sparse CSR matrices.
