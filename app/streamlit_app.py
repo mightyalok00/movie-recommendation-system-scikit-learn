@@ -253,7 +253,20 @@ with insights_tab:
         q1.metric("Median rating",f"{stats.median():.2f}")
         q2.metric("Top 10% threshold",f"{stats.quantile(.9):.2f}")
         q3.metric("Rating std. dev.",f"{stats.std():.2f}")
-        st.bar_chart(stats.round(2).value_counts().sort_index().head(20))
+        # Native HTML avoids an Arrow conversion on every Streamlit rerun.
+        counts = stats.dropna().round(2).value_counts().sort_index().head(20)
+        if not counts.empty:
+            peak = int(counts.max())
+            bars = "".join(
+                f'<div style="display:grid;grid-template-columns:4em 1fr 5em;gap:1em;align-items:center">'
+                f'<span>{rating:.2f}</span><meter aria-label="Titles rated {rating:.2f}" '
+                f'style="width:100%" min="0" max="{peak}" value="{int(count)}"></meter>'
+                f'<span>{int(count):,}</span></div>'
+                for rating, count in counts.items()
+            )
+            st.markdown("#### Titles by mean rating")
+            st.caption("First 20 rating values, rounded to two decimals")
+            st.markdown(bars, unsafe_allow_html=True)
 
 with st.sidebar:
     st.markdown("## 🎬 CineMatch")
